@@ -4,22 +4,27 @@ import { ClientEvent } from '$types/matrix-sdk';
 
 import { getRecentEmojis } from '$plugins/recent-emoji';
 import type { IEmoji } from '$plugins/emoji';
+import type { ImagePack, PackImageReader } from '$plugins/custom-emoji';
 import { CustomAccountDataEvent } from '$types/matrix/accountData';
 
-export const useRecentEmoji = (mx: MatrixClient, limit?: number): IEmoji[] => {
-  const [recentEmoji, setRecentEmoji] = useState(() => getRecentEmojis(mx, limit));
+export const useRecentEmoji = (
+  mx: MatrixClient,
+  imagePacks: ImagePack[],
+  limit?: number
+): (IEmoji | PackImageReader)[] => {
+  const [recentEmoji, setRecentEmoji] = useState(() => getRecentEmojis(mx, imagePacks, limit));
 
   useEffect(() => {
     const handleAccountData = (event: MatrixEvent) => {
       if (event.getType() !== (CustomAccountDataEvent.ElementRecentEmoji as string)) return;
-      setRecentEmoji(getRecentEmojis(mx, limit));
+      setRecentEmoji(getRecentEmojis(mx, imagePacks, limit));
     };
 
     mx.on(ClientEvent.AccountData, handleAccountData);
     return () => {
       mx.removeListener(ClientEvent.AccountData, handleAccountData);
     };
-  }, [mx, limit]);
+  }, [mx, imagePacks, limit]);
 
   return recentEmoji;
 };

@@ -1,5 +1,15 @@
 # Sable Client Changelog
 
+## 1.18.0 (2026-05-25)
+
+### Features
+
+* Highlight message that you are about to reply to! ([#897](<https://github.com/SableClient/Sable/pull/897>) by @nushea)
+
+### Fixes
+
+* Fix unset User Profile cards having incorectly colored text. ([#896](<https://github.com/SableClient/Sable/pull/896>) by @nushea)
+
 ## 1.17.0 (2026-05-22)
 
 ### Features
